@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ember & Olive — Modern Wood-Fired Kitchen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Ember &amp; Olive</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu">Menu</a>
+        <a href="#reservations">Reserve &amp; Events</a>
+        <a href="#visit">Hours &amp; Location</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="openCartBtn">
+          Order (<span id="cartCount">0</span>)
+        </button>
+        <a href="#reservations" class="btn btn-primary">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">Wood-Fired • Seasonal • Local</span>
+      <h1>Bold flames, honest ingredients, effortless nights.</h1>
+      <p>
+        Browse our seasonal menu, order hot for pickup or local delivery, or reserve your table in seconds.
+      </p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">Explore Menu &amp; Order</a>
+        <a href="#reservations" class="btn btn-outline-light">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seasonal Menu</h2>
+        <div class="filters" id="menuFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="starters">Starters</button>
+          <button class="filter-btn" data-filter="mains">Wood-Fired Mains</button>
+          <button class="filter-btn" data-filter="vegan">Plant-Based</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Populated by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Booking & Private Event Enquiry -->
+  <section id="reservations" class="section section-alt">
+    <div class="container split-grid">
+      <div>
+        <h2>Table Reservations &amp; Private Dining</h2>
+        <p>
+          Planning dinner for two or a private group celebration? Choose your booking type below and get instant confirmation.
+        </p>
+        <ul class="info-list" id="visit">
+          <li><strong>Hours:</strong> Tue–Sun, 12:00 PM – 11:00 PM</li>
+          <li><strong>Location:</strong> 48 Heritage Square, Downtown</li>
+          <li><strong>Direct Line:</strong> (555) 234-8890</li>
+        </ul>
+      </div>
+
+      <form class="card-form" id="bookingForm">
+        <div class="form-tabs">
+          <button type="button" class="tab-btn active" data-type="Table Reservation">Book a Table</button>
+          <button type="button" class="tab-btn" data-type="Private Event Enquiry">Private Event</button>
+        </div>
+        <input type="hidden" id="bookingType" value="Table Reservation" />
+
+        <div class="form-row">
+          <input type="text" id="guestName" placeholder="Full Name" required />
+          <input type="email" id="guestEmail" placeholder="Email Address" required />
+        </div>
+        <div class="form-row">
+          <input type="date" id="bookingDate" required />
+          <select id="partySize">
+            <option value="2 Guests">2 Guests</option>
+            <option value="4 Guests">4 Guests</option>
+            <option value="6 Guests">6 Guests</option>
+            <option value="10+ Private Group">10+ (Private Group)</option>
+          </select>
+        </div>
+        <textarea id="bookingNotes" rows="3" placeholder="Dietary notes, occasion, or seating preference..."></textarea>
+        <button type="submit" class="btn btn-primary full-width">Confirm Request</button>
+        <p class="form-status" id="bookingStatus"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Slide-Out Order Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
+    </div>
+
+    <div class="order-mode">
+      <button type="button" class="mode-btn active" data-mode="Pickup">Pickup (20 min)</button>
+      <button type="button" class="mode-btn" data-mode="Delivery">Delivery (35–45 min)</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Your order is empty. Add dishes from the menu.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">Place Prototype Order</button>
+      <p class="form-status" id="orderStatus"></p>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
